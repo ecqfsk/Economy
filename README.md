@@ -3,10 +3,6 @@
 Plugin de **economia** para Minecraft (Spigot/Paper), compatível com **Vault**.
 
 Gerencia saldos de jogadores, pagamentos entre players e integração com outros plugins via Vault (ex.: Bounties, shops, ranks).
-
-**Autor:** ecq  
-**Versão:** 1.0.0  
-**Nome do plugin:** `EcqEconomy`  
 **API:** 1.13+
 
 ---
@@ -33,25 +29,6 @@ Gerencia saldos de jogadores, pagamentos entre players e integração com outros
 | [PlaceholderAPI](https://www.spigotmc.org/resources/placeholderapi.6245/) | Não | Placeholders |
 
 > Este plugin **é** a economia. Não precisa de EssentialsX Economy / XConomy se for usar o EcqEconomy como provider principal.
-
----
-
-## Instalação
-
-1. Instale o **Vault**.
-2. Coloque `EcqEconomy-1.0.0.jar` em `plugins/`.
-3. Reinicie o servidor.
-4. Ajuste `plugins/EcqEconomy/config.yml` se quiser.
-
-### Build a partir do código
-
-```bash
-mvn clean package
-```
-
-O jar sai em `target/EcqEconomy-1.0.0.jar`.
-
----
 
 ## Comandos
 
@@ -132,39 +109,3 @@ Identificador: `ecqeconomy`
 | `%ecqeconomy_top_balance_raw_<n>%` | Saldo raw do top N |
 
 ---
-
-## Como funciona
-
-1. No enable, o plugin registra um provider `Economy` no Vault.
-2. Contas são criadas no join (ou na primeira operação).
-3. Plugins que usam Vault (lojas, bounties, etc.) passam a usar esses saldos.
-4. Saldos são salvos em YAML com autosave e no disable.
-
----
-
-## Estrutura do projeto
-
-```
-src/main/java/br/ecq/Economy/
-├── EcqEconomyPlugin.java
-├── commands/
-├── listeners/
-├── managers/
-├── placeholders/
-└── vault/
-src/main/resources/
-├── config.yml
-└── plugin.yml
-```
-
----
-
-## Integração com Bounties
-
-O `plugin.yml` define `loadbefore: [Bounties]`, para a economia estar pronta antes do sistema de recompensas.
-
-Ordem sugerida:
-
-1. Vault  
-2. EcqEconomy  
-3. Bounties (e outros plugins que usam economia)
