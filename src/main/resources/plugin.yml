@@ -1,0 +1,53 @@
+name: EcqEconomy
+version: ${project.version}
+main: br.ecq.Economy.EcqEconomyPlugin
+api-version: 1.13
+author: ecq
+description: Plugin de economia compativel com Vault
+depend: [Vault]
+softdepend: [PlaceholderAPI]
+loadbefore: [Bounties]
+
+commands:
+  money:
+    description: Ver saldo ou administrar economia
+    aliases: [bal, balance, saldo, eco]
+    usage: /money [pay|give|take|set|top] ...
+  pay:
+    description: Enviar dinheiro para outro jogador
+    usage: /pay <jogador> <valor>
+
+permissions:
+  ecqeconomy.use:
+    description: Permite ver o proprio saldo
+    default: true
+  ecqeconomy.pay:
+    description: Permite enviar dinheiro
+    default: true
+  ecqeconomy.top:
+    description: Permite ver o ranking de saldos
+    default: true
+  ecqeconomy.admin:
+    description: Permite gerenciar saldos de jogadores
+    default: op
+    children:
+      ecqeconomy.give: true
+      ecqeconomy.take: true
+      ecqeconomy.set: true
+  ecqeconomy.give:
+    description: Permite dar dinheiro
+    default: op
+  ecqeconomy.take:
+    description: Permite remover dinheiro
+    default: op
+  ecqeconomy.set:
+    description: Permite definir saldo
+    default: op
+  ecqeconomy.*:
+    description: Todas as permissoes do EcqEconomy
+    default: op
+    children:
+      ecqeconomy.use: true
+      ecqeconomy.pay: true
+      ecqeconomy.top: true
+      ecqeconomy.admin: true

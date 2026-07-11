@@ -1,0 +1,39 @@
+# Saldo inicial para novos jogadores
+starting-balance: 1000.0
+
+# Nome da moeda
+currency-singular: "moeda"
+currency-plural: "moedas"
+currency-symbol: "$"
+
+# Formato de exibicao: {symbol} = simbolo, {amount} = valor
+format: "{symbol}{amount}"
+
+# Intervalo de auto-save em segundos
+auto-save-interval: 300
+
+# Valor maximo por transacao /pay
+max-pay-amount: 1000000.0
+
+# Valor minimo por transacao /pay
+min-pay-amount: 1.0
+
+messages:
+  prefix: "&6[Economia] &r"
+  balance-self: "&aSeu saldo: &f{amount}"
+  balance-other: "&aSaldo de &f{player}&a: &f{amount}"
+  pay-sent: "&aVoce enviou &f{amount} &apara &f{player}"
+  pay-received: "&aVoce recebeu &f{amount} &ade &f{player}"
+  pay-self: "&cVoce nao pode enviar dinheiro para si mesmo."
+  insufficient-funds: "&cSaldo insuficiente. Voce tem &f{amount}"
+  player-not-found: "&cJogador nao encontrado."
+  invalid-amount: "&cValor invalido."
+  amount-too-low: "&cValor minimo: &f{amount}"
+  amount-too-high: "&cValor maximo: &f{amount}"
+  give-success: "&aVoce deu &f{amount} &apara &f{player}"
+  take-success: "&aVoce removeu &f{amount} &ade &f{player}"
+  set-success: "&aSaldo de &f{player} &adefinido para &f{amount}"
+  no-permission: "&cSem permissao."
+  top-header: "&6--- &eTop Saldos &6---"
+  top-entry: "&e{position}. &f{player} &7- &a{amount}"
+  top-empty: "&7Nenhum jogador com saldo registrado."
